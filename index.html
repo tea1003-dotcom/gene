@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中生物會考總複習 - 遺傳學破解攻略</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .tab-active {
+      border-bottom: 3px solid #059669;
+      color: #059669;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-emerald-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div>
+        <span class="bg-emerald-600 text-emerald-100 text-xs px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider">會考九年級大破解</span>
+        <h1 class="text-2xl sm:text-3xl font-black mt-1">🧬 遺傳學觀念神器</h1>
+      </div>
+      <p class="text-emerald-100 text-sm">生物複習 Gem 帶你一次搞懂遺傳陷阱！🎯</p>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 flex justify-around sm:justify-start gap-4 sm:gap-8 text-slate-600">
+      <button onclick="switchTab('tab1')" id="nav-tab1" class="py-4 px-2 text-sm sm:text-base font-medium flex items-center gap-1.5 tab-active transition-all">
+        🧪 互動學習實驗室
+      </button>
+      <button onclick="switchTab('tab2')" id="nav-tab2" class="py-4 px-2 text-sm sm:text-base font-medium flex items-center gap-1.5 transition-all">
+        ✏️ 迷思觀念大挑戰
+      </button>
+      <button onclick="switchTab('tab3')" id="nav-tab3" class="py-4 px-2 text-sm sm:text-base font-medium flex items-center gap-1.5 transition-all">
+        📚 重點筆記對照表
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+
+    <!-- ================= TAB 1: 互動學習實驗室 ================= -->
+    <section id="tab1" class="space-y-8">
+      
+      <!-- Sim 1: Punnett Square & Segregation -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="p-2 bg-emerald-100 text-emerald-700 rounded-lg text-xl">🌱</span>
+          <h2 class="text-xl font-bold text-slate-800">實驗一：單基因遺傳與棋盤方格（親代配對模擬）</h2>
+        </div>
+        <p class="text-slate-600 text-sm mb-6">
+          切換下方親代組合，觀察親代形成配子時<b>等位基因分離</b>（減數分裂），以及精卵結合後子代的<b>基因型與表現型比例</b>！
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Interactive SVG -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center justify-center min-h-[260px]">
+            <svg id="punnett-svg" viewBox="0 0 300 240" class="w-full max-w-[280px]">
+              <!-- Grid background -->
+              <rect x="80" y="80" width="100" height="60" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="180" y="80" width="100" height="60" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="80" y="140" width="100" height="60" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="180" y="140" width="100" height="60" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              
+              <!-- Labels Header -->
+              <text x="40" y="40" font-size="12" fill="#64748b" font-weight="bold">卵/精</text>
+              <text id="top-g1" x="130" y="60" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="middle">A</text>
+              <text id="top-g2" x="230" y="60" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="middle">a</text>
+              <text id="left-g1" x="50" y="115" font-size="18" fill="#e11d48" font-weight="bold" text-anchor="middle">A</text>
+              <text id="left-g2" x="50" y="175" font-size="18" fill="#e11d48" font-weight="bold" text-anchor="middle">a</text>
+
+              <!-- Offspring Cells -->
+              <g id="cell-1">
+                <rect x="85" y="85" width="90" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+                <text x="130" y="115" font-size="16" font-weight="bold" fill="#15803d" text-anchor="middle">AA (高莖)</text>
+              </g>
+              <g id="cell-2">
+                <rect x="185" y="85" width="90" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+                <text x="230" y="115" font-size="16" font-weight="bold" fill="#15803d" text-anchor="middle">Aa (高莖)</text>
+              </g>
+              <g id="cell-3">
+                <rect x="85" y="145" width="90" height="50" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+                <text x="130" y="175" font-size="16" font-weight="bold" fill="#15803d" text-anchor="middle">Aa (高莖)</text>
+              </g>
+              <g id="cell-4">
+                <rect x="185" y="145" width="90" height="50" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+                <text x="230" y="175" font-size="16" font-weight="bold" fill="#b91c1c" text-anchor="middle">aa (矮莖)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Controls & Summary -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">親代配對模擬：</label>
+              <select id="cross-select" onchange="updatePunnett()" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2.5 font-medium focus:ring-2 focus:ring-emerald-500">
+                <option value="Aa-Aa">Aa × Aa (高莖 × 高莖)</option>
+                <option value="AA-aa">AA × aa (高莖 × 矮莖)</option>
+                <option value="Aa-aa">Aa × aa (高莖 × 矮莖 - 測交)</option>
+              </select>
+            </div>
+
+            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 text-sm space-y-2">
+              <p><b>基因型比例：</b> <span id="genotype-ratio" class="font-bold">AA : Aa : aa = 1 : 2 : 1</span></p>
+              <p><b>表現型比例：</b> <span id="phenotype-ratio" class="font-bold text-emerald-700">顯性(高莖) : 隱性(矮莖) = 3 : 1</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-amber-50 rounded-xl border-l-4 border-amber-400 text-slate-700 text-sm">
+          <p class="font-bold text-amber-800 mb-1">💡 重點聚焦：</p>
+          <p>成對的等位基因在形成配子（精子/卵）時會<b>分離</b>進入不同配子！<b>3:1 是兩雜合子（Aa × Aa）交配的專屬表現型比例</b>，題目出現 3:1 就可以直接反推雙親都是 Aa！</p>
+        </div>
+      </div>
+
+      <!-- Sim 2: Chromosome vs DNA vs Gene -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="p-2 bg-blue-100 text-blue-700 rounded-lg text-xl">🔬</span>
+          <h2 class="text-xl font-bold text-slate-800">實驗二：遺傳物質的階層結構探討</h2>
+        </div>
+        <p class="text-slate-600 text-sm mb-4">
+          拖動下方滑桿，層層放大切片，觀察真實複製染色體的 X 形構造與 DNA 基因！
+        </p>
+
+        <div class="space-y-4">
+          <!-- Slider Control -->
+          <div>
+            <input type="range" id="zoom-slider" min="1" max="4" value="2" step="1" oninput="updateZoomSim()" class="w-full accent-emerald-600">
+            <div class="flex justify-between text-xs font-bold text-slate-500 mt-1">
+              <span>1. 細胞與細胞核</span>
+              <span>2. 複製染色體</span>
+              <span>3. DNA 雙螺旋</span>
+              <span>4. 特定基因</span>
+            </div>
+          </div>
+
+          <!-- SVG Visualizer -->
+          <div class="bg-slate-900 rounded-xl p-6 flex flex-col items-center justify-center min-h-[220px] text-white">
+            <svg id="structure-svg" viewBox="0 0 400 160" class="w-full max-w-[380px]">
+              <!-- Dynamic SVG Content generated by JS -->
+            </svg>
+            <div id="zoom-description" class="mt-4 text-center font-bold text-emerald-400 text-base">
+              層級 2：複製後的染色體 (呈 X 形)
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-amber-50 rounded-xl border-l-4 border-amber-400 text-slate-700 text-sm">
+          <p class="font-bold text-amber-800 mb-1">💡 重點聚焦：</p>
+          <p class="font-bold">大小層級：細胞 &gt; 細胞核 &gt; 染色體 &gt; DNA &gt; 基因！</p>
+          <p class="mt-1">染色體是由 <b>DNA + 蛋白質</b> 緊密纏繞而成。<b>複製後的染色體</b>呈現『蝴蝶結形（X形）』，由中間的<b>著絲點</b>連接左右兩側複製出來的構造。</p>
+        </div>
+      </div>
+
+      <!-- Sim 3: ABO Blood Type Test -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="p-2 bg-rose-100 text-rose-700 rounded-lg text-xl">🩸</span>
+          <h2 class="text-xl font-bold text-slate-800">實驗三：ABO 血型遺傳原理</h2>
+        </div>
+        <p class="text-slate-600 text-sm mb-4">
+          選擇父母的血型基因型，觀測子代可能出現的血型種類！
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">父親基因型：</label>
+            <select id="dad-blood" onchange="updateBloodSim()" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 font-medium">
+              <option value="IAIA">A型 (IᴬIᴬ)</option>
+              <option value="IAi" selected>A型 (Iᴬi)</option>
+              <option value="IBIB">B型 (IᴮIᴮ)</option>
+              <option value="IBi">B型 (Iᴮi)</option>
+              <option value="IAIB">AB型 (IᴬIᴮ)</option>
+              <option value="ii">O型 (ii)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">母親基因型：</label>
+            <select id="mom-blood" onchange="updateBloodSim()" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 font-medium">
+              <option value="IAIA">A型 (IᴬIᴬ)</option>
+              <option value="IAi">A型 (Iᴬi)</option>
+              <option value="IBIB">B型 (IᴮIᴮ)</option>
+              <option value="IBi" selected>B型 (Iᴮi)</option>
+              <option value="IAIB">AB型 (IᴬIᴮ)</option>
+              <option value="ii">O型 (ii)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="blood-result" class="p-4 bg-rose-50 rounded-xl border border-rose-200 text-rose-900 text-sm">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="mt-6 p-4 bg-amber-50 rounded-xl border-l-4 border-amber-400 text-slate-700 text-sm">
+          <p class="font-bold text-amber-800 mb-1">💡 重點聚焦：</p>
+          <p>1. <b>Iᴬ</b> 與 <b>Iᴮ</b> 對 <b>i</b> 為顯性；<b>Iᴬ</b> 與 <b>Iᴮ</b> 彼此為<b>共顯性</b>（同時表現出 AB型）。<br>2. <b>絕對考點：</b>若父母雙方有一人為 <b>AB型</b>，子代<b>絕不可能</b>出現 O型；若有一人為 <b>O型</b>，子代<b>絕不可能</b>出現 AB型！</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 2: 迷思觀念大挑戰 ================= -->
+    <section id="tab2" class="hidden space-y-6">
+      
+      <!-- Quiz Card Container -->
+      <div id="quiz-container" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 relative">
+        <!-- Progress Bar -->
+        <div class="flex justify-between items-center mb-4">
+          <span id="quiz-progress-text" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            第 1 / 10 題
+          </span>
+          <span class="text-xs text-slate-400 font-medium">九年級會考必考陷阱題</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mb-6 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-emerald-500 h-full w-[10%] transition-all duration-300"></div>
+        </div>
+
+        <!-- Question Title -->
+        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-800 mb-6 leading-relaxed">
+          題目加載中...
+        </h3>
+
+        <!-- Options Grid -->
+        <div id="quiz-options" class="space-y-3 mb-6">
+          <!-- Options rendered via JS -->
+        </div>
+
+        <!-- Explanation Area (Initially Hidden) -->
+        <div id="quiz-explanation" class="hidden p-4 rounded-xl border text-sm space-y-1 my-4">
+          <!-- Explanation content -->
+        </div>
+
+        <!-- Action Footer -->
+        <div class="flex justify-end pt-4 border-t border-slate-100">
+          <button id="next-btn" onclick="nextQuestion()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2">
+            下一題 ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- Final Diagnosis Result Card (Initially Hidden) -->
+      <div id="result-card" class="hidden bg-white rounded-2xl p-8 shadow-sm border border-slate-200 text-center space-y-6">
+        <div class="text-6xl">🏆</div>
+        <div>
+          <h2 class="text-2xl font-black text-slate-800">觀念診斷報告</h2>
+          <p class="text-slate-500 text-sm mt-1">國中生物 - 遺傳學模組完賽！</p>
+        </div>
+
+        <div class="py-4">
+          <span id="final-score" class="text-6xl font-black text-emerald-600">0</span>
+          <span class="text-2xl font-bold text-slate-400"> / 100 分</span>
+        </div>
+
+        <div id="feedback-box" class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 text-left text-sm space-y-2">
+          <!-- Feedback comment dynamically injected -->
+        </div>
+
+        <button onclick="restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-md">
+          🔄 再挑戰一次，破解所有迷思！
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 3: 重點筆記對照表 ================= -->
+    <section id="tab3" class="hidden space-y-6">
+      
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+          <span>📚</span> 會考必勝：學生常見陷阱 vs. 正確觀念對照表
+        </h2>
+        <p class="text-slate-500 text-sm mb-6">許多同學常在考試被文字遊戲騙到，快對照釐清你的觀念！</p>
+
+        <div class="space-y-6">
+          
+          <!-- Item 1 -->
+          <div class="border-l-4 border-red-500 bg-slate-50 p-4 rounded-r-xl space-y-2">
+            <div class="flex items-center gap-2 text-red-600 font-bold text-sm">
+              <span>❌ 學生常見迷思：</span>
+              <span>「生男生女是由媽媽決定的，或是各占 50% 靠運氣？」</span>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+              <span>✅ 會考標準正確觀念：</span>
+              <span>受精瞬間由「父親的精子」決定！</span>
+            </div>
+            <p class="text-slate-600 text-xs sm:text-sm pl-6 leading-relaxed">
+              母親的卵細胞<b>永遠只帶 X 染色體</b>（22 + X）。父親的精子則有一半帶 X（22 + X），另一半帶 Y（22 + Y）。若是 X 精子受精即為女孩（XX），Y 精子受精即為男孩（XY）。每一胎生男生的機率<b>恆為 1/2</b>。
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="border-l-4 border-amber-500 bg-slate-50 p-4 rounded-r-xl space-y-2">
+            <div class="flex items-center gap-2 text-red-600 font-bold text-sm">
+              <span>❌ 學生常見迷思：</span>
+              <span>「體細胞突變（如曬太陽罹患皮膚癌）會遺傳給下一代？」</span>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+              <span>✅ 會考標準正確觀念：</span>
+              <span>只有發生在「生殖細胞」的突變才會遺傳！</span>
+            </div>
+            <p class="text-slate-600 text-xs sm:text-sm pl-6 leading-relaxed">
+              體細胞突變（癌症、獲得性特徵）不會經由配子傳給後代。突變只有影響到精子或卵細胞（生殖細胞）的 DNA，才有機率傳遞給子代。
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="border-l-4 border-blue-500 bg-slate-50 p-4 rounded-r-xl space-y-2">
+            <div class="flex items-center gap-2 text-red-600 font-bold text-sm">
+              <span>❌ 學生常見迷思：</span>
+              <span>「複製羊桃莉（Dolly）是有性生殖的結晶？」</span>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+              <span>✅ 會考標準正確觀念：</span>
+              <span>生物複製屬於「無性生殖」！子代基因完全同於「提供細胞核者」。</span>
+            </div>
+            <p class="text-slate-600 text-xs sm:text-sm pl-6 leading-relaxed">
+              複製羊是將乳腺細胞的<b>細胞核</b>植入去核卵細胞中，<b>沒有經過精卵結合（受精作用）</b>！因此複製羊的性狀與遺傳物質 100% 跟「提供細胞核的母羊」一模一樣。
+            </p>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="border-l-4 border-emerald-500 bg-slate-50 p-4 rounded-r-xl space-y-2">
+            <div class="flex items-center gap-2 text-red-600 font-bold text-sm">
+              <span>❌ 學生常見迷思：</span>
+              <span>「基因轉殖（如螢光魚、胰島素細菌）是把基因變突變？」</span>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+              <span>✅ 會考標準正確觀念：</span>
+              <span>基因轉殖是將「外來特定基因」植入另一生物體內！</span>
+            </div>
+            <p class="text-slate-600 text-xs sm:text-sm pl-6 leading-relaxed">
+              基因轉殖（GMO）是利用生物技術將別種生物的優秀基因（如人類胰島素基因）插入細菌 DNA 中，使細菌幫我們大量生產胰島素。這跟隨機的「基因突變」完全不同。
+            </p>
+          </div>
+
+          <!-- Quick Comparison Table -->
+          <div class="mt-8">
+            <h3 class="font-bold text-slate-800 text-base mb-3">⚡ 染色體套數與數目大對比（人類為例）</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse border border-slate-200">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700">
+                    <th class="p-3 border border-slate-200">細胞類型</th>
+                    <th class="p-3 border border-slate-200">染色體套數</th>
+                    <th class="p-3 border border-slate-200">總條數</th>
+                    <th class="p-3 border border-slate-200">性染色體組成</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="p-3 font-semibold text-slate-800 border">體細胞（如皮膜、肌肉）</td>
+                    <td class="p-3 border">雙套 (2n)</td>
+                    <td class="p-3 border font-bold text-emerald-700">23對 (46條)</td>
+                    <td class="p-3 border">男: 44+XY / 女: 44+XX</td>
+                  </tr>
+                  <tr class="bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-800 border">生殖細胞（精子/卵）</td>
+                    <td class="p-3 border">單套 (n)</td>
+                    <td class="p-3 border font-bold text-emerald-700">23條 (無成對)</td>
+                    <td class="p-3 border">精: 22+X 或 22+Y / 卵: 22+X</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 text-slate-400 text-center py-6 text-xs border-t border-slate-700 mt-auto">
+    <p>國中生物會考總複習數位教材 ‧ 生物複習 Gem 製作 🌿</p>
+    <p class="mt-1">專為九年級考生打造之迷思破解互動系統</p>
+  </footer>
+
+  <!-- Inline JavaScript Logic -->
+  <script>
+    // Tab Navigation Logic
+    function switchTab(tabId) {
+      document.getElementById('tab1').classList.add('hidden');
+      document.getElementById('tab2').classList.add('hidden');
+      document.getElementById('tab3').classList.add('hidden');
+
+      document.getElementById('nav-tab1').classList.remove('tab-active');
+      document.getElementById('nav-tab2').classList.remove('tab-active');
+      document.getElementById('nav-tab3').classList.remove('tab-active');
+
+      document.getElementById(tabId).classList.remove('hidden');
+      document.getElementById('nav-' + tabId).classList.add('tab-active');
+    }
+
+    // ================= TAB 1 SIMULATIONS ================= //
+
+    // Sim 1: Punnett Square
+    function updatePunnett() {
+      const val = document.getElementById('cross-select').value;
+      const topG1 = document.getElementById('top-g1');
+      const topG2 = document.getElementById('top-g2');
+      const leftG1 = document.getElementById('left-g1');
+      const leftG2 = document.getElementById('left-g2');
+
+      const cell1 = document.getElementById('cell-1');
+      const cell2 = document.getElementById('cell-2');
+      const cell3 = document.getElementById('cell-3');
+      const cell4 = document.getElementById('cell-4');
+
+      const genoText = document.getElementById('genotype-ratio');
+      const phenoText = document.getElementById('phenotype-ratio');
+
+      if (val === 'Aa-Aa') {
+        topG1.textContent = "A"; topG2.textContent = "a";
+        leftG1.textContent = "A"; leftG2.textContent = "a";
+
+        setCell(cell1, "AA (高茎)", true);
+        setCell(cell2, "Aa (高莖)", true);
+        setCell(cell3, "Aa (高莖)", true);
+        setCell(cell4, "aa (矮莖)", false);
+
+        genoText.innerText = "AA : Aa : aa = 1 : 2 : 1";
+        phenoText.innerText = "顯性(高莖) : 隱性(矮莖) = 3 : 1";
+      } else if (val === 'AA-aa') {
+        topG1.textContent = "A"; topG2.textContent = "A";
+        leftG1.textContent = "a"; leftG2.textContent = "a";
+
+        setCell(cell1, "Aa (高莖)", true);
+        setCell(cell2, "Aa (高莖)", true);
+        setCell(cell3, "Aa (高莖)", true);
+        setCell(cell4, "Aa (高莖)", true);
+
+        genoText.innerText = "Aa = 100%";
+        phenoText.innerText = "顯性(高莖) = 100%";
+      } else if (val === 'Aa-aa') {
+        topG1.textContent = "A"; topG2.textContent = "a";
+        leftG1.textContent = "a"; leftG2.textContent = "a";
+
+        setCell(cell1, "Aa (高莖)", true);
+        setCell(cell2, "aa (矮莖)", false);
+        setCell(cell3, "Aa (高莖)", true);
+        setCell(cell4, "aa (矮莖)", false);
+
+        genoText.innerText = "Aa : aa = 1 : 1";
+        phenoText.innerText = "顯性(高莖) : 隱性(矮莖) = 1 : 1";
+      }
+    }
+
+    function setCell(cellGroup, label, isDominant) {
+      const rect = cellGroup.querySelector('rect');
+      const text = cellGroup.querySelector('text');
+      text.textContent = label;
+      if (isDominant) {
+        rect.setAttribute('fill', '#dcfce7');
+        rect.setAttribute('stroke', '#22c55e');
+        text.setAttribute('fill', '#15803d');
+      } else {
+        rect.setAttribute('fill', '#fee2e2');
+        rect.setAttribute('stroke', '#ef4444');
+        text.setAttribute('fill', '#b91c1c');
+      }
+    }
+
+    // Sim 2: Chromosome Zoom (Realistic SVG rendering)
+    function updateZoomSim() {
+      const val = document.getElementById('zoom-slider').value;
+      const svg = document.getElementById('structure-svg');
+      const desc = document.getElementById('zoom-description');
+
+      if (val == 1) {
+        svg.innerHTML = `
+          <!-- Cell Body -->
+          <circle cx="200" cy="80" r="70" fill="#1e293b" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6,4" />
+          <!-- Nucleus -->
+          <circle cx="200" cy="80" r="40" fill="#334155" stroke="#60a5fa" stroke-width="2" />
+          <!-- Chromatin inside Nucleus -->
+          <path d="M 180 70 Q 190 90 200 75 T 220 85" stroke="#a5b4fc" stroke-width="2" fill="none"/>
+          <path d="M 190 85 Q 200 65 210 90" stroke="#a5b4fc" stroke-width="2" fill="none"/>
+          <text x="200" y="85" fill="#93c5fd" font-size="12" font-weight="bold" text-anchor="middle">細胞核</text>
+        `;
+        desc.innerText = "層級 1：細胞與細胞核 (平時染色體呈鬆散網狀的『染色質』型態)";
+      } else if (val == 2) {
+        // Realistic X-shaped replicated chromosome
+        svg.innerHTML = `
+          <g transform="translate(140, 20)">
+            <!-- Replicated Chromosome Left Half -->
+            <path d="M 30 10 C 30 30, 55 50, 60 60 C 55 70, 30 90, 30 110 C 20 110, 15 90, 45 60 C 15 30, 20 10, 30 10 Z" fill="#818cf8" stroke="#c7d2fe" stroke-width="1.5"/>
+            <!-- Replicated Chromosome Right Half -->
+            <path d="M 90 10 C 90 30, 65 50, 60 60 C 65 70, 90 90, 90 110 C 100 110, 105 90, 75 60 C 105 30, 100 10, 90 10 Z" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.5"/>
+            <!-- Centromere (著絲點) -->
+            <circle cx="60" cy="60" r="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+            
+            <!-- Labels -->
+            <text x="-35" y="65" fill="#a5b4fc" font-size="11" font-weight="bold">複製染色體</text>
+            <line x1="38" y1="60" x2="-2" y2="60" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="2,2"/>
+            
+            <text x="140" y="65" fill="#fbbf24" font-size="11" font-weight="bold">著絲點 (Centromere)</text>
+            <line x1="70" y1="60" x2="135" y2="60" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2,2"/>
+          </g>
+        `;
+        desc.innerText = "層級 2：複製後的染色體 (由兩條 DNA 纏繞構造經著絲點相連呈 X 形)";
+      } else if (val == 3) {
+        svg.innerHTML = `
+          <!-- DNA Double Helix Representation -->
+          <g transform="translate(50, 30)">
+            <path d="M 20 20 Q 70 80 120 20 T 220 20 T 320 20" fill="none" stroke="#34d399" stroke-width="4"/>
+            <path d="M 20 80 Q 70 20 120 80 T 220 80 T 320 80" fill="none" stroke="#60a5fa" stroke-width="4"/>
+            <!-- Base pairs (鹼基對) -->
+            <line x1="45" y1="38" x2="45" y2="62" stroke="#f43f5e" stroke-width="3"/>
+            <line x1="95" y1="38" x2="95" y2="62" stroke="#fbbf24" stroke-width="3"/>
+            <line x1="145" y1="38" x2="145" y2="62" stroke="#f43f5e" stroke-width="3"/>
+            <line x1="195" y1="38" x2="195" y2="62" stroke="#fbbf24" stroke-width="3"/>
+            <line x1="245" y1="38" x2="245" y2="62" stroke="#34d399" stroke-width="3"/>
+            <line x1="295" y1="38" x2="295" y2="62" stroke="#60a5fa" stroke-width="3"/>
+          </g>
+          <text x="200" y="130" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">DNA 雙螺旋結構 (去氧核糖核酸)</text>
+        `;
+        desc.innerText = "層級 3：DNA 雙螺旋 (纏繞在蛋白質上，組成染色體的主要成分)";
+      } else if (val == 4) {
+        svg.innerHTML = `
+          <g transform="translate(40, 40)">
+            <rect x="0" y="20" width="320" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <!-- Specific Gene Segment -->
+            <rect x="100" y="20" width="120" height="40" fill="#f59e0b" opacity="0.85" rx="2"/>
+            <text x="160" y="45" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">特定基因片段 (Gene)</text>
+            
+            <text x="50" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">非編碼區</text>
+            <text x="270" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">非編碼區</text>
+          </g>
+          <text x="200" y="125" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">控制特定性狀（如豌豆高矮）的 DNA 片段</text>
+        `;
+        desc.innerText = "層級 4：基因 (DNA 上具有特定遺傳訊息的最小功能單位)";
+      }
+    }
+
+    // Sim 3: ABO Blood Type
+    function updateBloodSim() {
+      const dad = document.getElementById('dad-blood').value;
+      const mom = document.getElementById('mom-blood').value;
+      const resBox = document.getElementById('blood-result');
+
+      let dadAlleles = [];
+      let momAlleles = [];
+
+      if(dad === 'IAIA') dadAlleles = ['IA', 'IA'];
+      if(dad === 'IAi') dadAlleles = ['IA', 'i'];
+      if(dad === 'IBIB') dadAlleles = ['IB', 'IB'];
+      if(dad === 'IBi') dadAlleles = ['IB', 'i'];
+      if(dad === 'IAIB') dadAlleles = ['IA', 'IB'];
+      if(dad === 'ii') dadAlleles = ['i', 'i'];
+
+      if(mom === 'IAIA') momAlleles = ['IA', 'IA'];
+      if(mom === 'IAi') momAlleles = ['IA', 'i'];
+      if(mom === 'IBIB') momAlleles = ['IB', 'IB'];
+      if(mom === 'IBi') momAlleles = ['IB', 'i'];
+      if(mom === 'IAIB') momAlleles = ['IA', 'IB'];
+      if(mom === 'ii') momAlleles = ['i', 'i'];
+
+      let possibleTypes = new Set();
+
+      dadAlleles.forEach(d => {
+        momAlleles.forEach(m => {
+          let combo = [d, m].sort().join('');
+          if (combo.includes('IA') && combo.includes('IB')) possibleTypes.add('AB型');
+          else if (combo.includes('IA')) possibleTypes.add('A型');
+          else if (combo.includes('IB')) possibleTypes.add('B型');
+          else possibleTypes.add('O型');
+        });
+      });
+
+      const typesArr = Array.from(possibleTypes).join('、');
+      resBox.innerHTML = `
+        <p class="font-bold text-base text-rose-800">子代可能出現的血型表現型：</p>
+        <p class="text-xl font-black mt-1 text-rose-600">${typesArr}</p>
+      `;
+    }
+
+    // ================= TAB 2 QUIZ SYSTEM ================= //
+    const quizData = [
+      {
+        q: "1. 關於人類「性別遺傳」的敘述，下列何者正確？",
+        options: [
+          "生男生女主要由母親的卵細胞決定",
+          "女孩體細胞內的 X 染色體必來自母親，Y 來自父親",
+          "每一胎生出男孩或女孩的機率理論上各為 1/2",
+          "男性的精子中必同時含有 X 與 Y 染色體"
+        ],
+        ans: 2,
+        exp: "🎯 迷思破除：父親精子提供 X 或 Y 決定性別；男孩體細胞為 XY（X來自母、Y來自父）；精子為減數分裂後的產物（n），只會含 X 或 Y 其中一條！"
+      },
+      {
+        q: "2. 孟德爾以高莖（TT）與矮莖（tt）豌豆雜交，第一代（F1）全為高莖。若將 F1 自交，第二代（F2）表現型比例為何？",
+        options: [
+          "全為高莖",
+          "高莖 : 矮莖 = 3 : 1",
+          "高莖 : 矮莖 = 1 : 1",
+          "高莖 : 矮莖 = 1 : 3"
+        ],
+        ans: 1,
+        exp: "🎯 會考考點：F1 基因型為 Tt。雜合子自交（Tt × Tt），子代基因型比例為 TT : Tt : tt = 1 : 2 : 1，表現型高莖 : 矮莖 = 3 : 1！"
+      },
+      {
+        q: "3. 一對血型分別為 A型（基因型 Iᴬi）與 B型（基因型 Iᴮi）的夫妻，生下的孩子「絕對不可能」是哪種血型？",
+        options: [
+          "A型",
+          "B型",
+          "O型",
+          "四種血型皆有可能生出"
+        ],
+        ans: 3,
+        exp: "🎯 迷思破除：Iᴬi × Iᴮi 可以生出 IᴬIᴮ (AB型)、Iᴬi (A型)、Iᴮi (B型)、ii (O型)，所以四種血型通通都有機會！"
+      },
+      {
+        q: "4. 下列何者屬於「無性生殖」，且子代的基因組合與親代完全相同？",
+        options: [
+          "將豌豆種子播種長成新植株",
+          "利用複製技術產生的複製羊（桃莉）",
+          "試管嬰兒的胚胎發育",
+          "人類產下雙胞胎兄弟"
+        ],
+        ans: 1,
+        exp: "🎯 核心觀念：複製羊是取體細胞核植入去核卵中，未經受精作用，屬於「無性生殖」，遺傳物質與提供細胞核者完全相同。"
+      },
+      {
+        q: "5. 關於「基因突變」的敘述，下列何者正確？",
+        options: [
+          "皮膚曬傷導致細胞基因突變，會遺傳給下一代",
+          "自然界發生的基因突變大多數對生物體有利",
+          "發生在生殖細胞中的基因突變，有機率傳遞給子代",
+          "照射 X 光引發的突變必為顯性突變"
+        ],
+        ans: 2,
+        exp: "🎯 迷思破除：體細胞突變（如皮膚癌）不會遺傳！只有發生在生殖細胞（精/卵）的突變才會傳給下一代。且突變多數有害或中性。"
+      },
+      {
+        q: "6. 紅綠色盲基因部位於 X 染色體上（性聯遺傳）。若一對視覺正常的夫妻（父：XᴺY，母：XᴺXⁿ），生出患有紅綠色盲孩子的機率與性別機率為何？",
+        options: [
+          "生出紅綠色盲男生的機率為 1/2（佔所有男生的比例）",
+          "生出紅綠色盲女生的機率為 1/2（佔所有女生的比例）",
+          "無論男女，生出紅綠色盲的總機率為 1/2",
+          "女兒絕對不可能帶有紅綠色盲基因"
+        ],
+        ans: 0,
+        exp: "🎯 核心觀念：父親給男孩 Y，男孩的 X 必來自母親。母親有 1/2 機率給出色盲基因 Xⁿ，因此生出的男孩中有 1/2 會是色盲；而女兒因必拿到父親正常的 Xᴺ，故絕對不會患病！"
+      },
+      {
+        q: "7. 人類體細胞內有 23 對染色體，下列敘述何者正確？",
+        options: [
+          "第 1~22 對稱為性染色體",
+          "男性體細胞不含有 X 染色體",
+          "成熟紅血球細胞內含有 23 對染色體",
+          "精子內含有 23 條單套染色體"
+        ],
+        ans: 3,
+        exp: "🎯 陷阱破解：成熟紅血球「沒有細胞核」，所以沒有染色體！精子是生殖細胞（n），含有 23 條染色體。"
+      },
+      {
+        q: "8. 基因轉殖技術（GMO）常用細菌來大量生產人類胰島素，其主要原理為何？",
+        options: [
+          "利用放射線照射細菌使其突變產生胰島素",
+          "將人類胰島素基因植入細菌 DNA 中，使細菌表現該基因",
+          "將細菌與人類胰島細胞融合",
+          "給細菌餵食高糖份誘發胰島素分泌"
+        ],
+        ans: 1,
+        exp: "🎯 核心觀念：基因轉殖是把外源基因（人類胰島素基因）插入載體 DNA 後轉殖入細菌，使細菌具備合成該蛋白質的能力。"
+      },
+      {
+        q: "9. 遺傳構造由大到小的正確排列順序為何？",
+        options: [
+          "細胞核 ➔ 染色體 ➔ DNA ➔ 基因",
+          "染色體 ➔ 細胞核 ➔ 基因 ➔ DNA",
+          "DNA ➔ 基因 ➔ 染色體 ➔ 基因",
+          "細胞核 ➔ DNA ➔ 染色體 ➔ 基因"
+        ],
+        ans: 0,
+        exp: "🎯 必考階層：細胞核內有染色體，染色體由 DNA 繞蛋白質組成，DNA 上控制性狀的片段為基因！"
+      },
+      {
+        q: "10. 已知豌豆的高莖（T）對矮莖（t）為顯性。若將一株高莖豌豆與一株矮莖豌豆雜交，子代出現高莖與矮莖的個體數比接近 1 : 1，則親代高莖豌豆的基因型必為何？",
+        options: [
+          "TT",
+          "Tt",
+          "tt",
+          "無法判斷，可能為 TT 或 Tt"
+        ],
+        ans: 1,
+        exp: "🎯 解題秘訣（孟德爾遺傳反推）：子代出現隱性矮莖（tt），表示兩個 t 分別來自父母兩方！因為矮莖親代是 tt，高莖親代就『必須帶有一個小 t』，故高莖親代的基因型必定是 Tt（雜合子）！"
+      }
+    ];
+
+    let currentQIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      answered = false;
+      const qData = quizData[currentQIdx];
+      document.getElementById('quiz-progress-text').innerText = `第 ${currentQIdx + 1} / ${quizData.length} 題`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQIdx + 1) / quizData.length) * 100}%`;
+
+      document.getElementById('quiz-question').innerText = qData.q;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all font-medium text-slate-700 flex justify-between items-center";
+        btn.onclick = () => selectAnswer(idx);
+        btn.innerHTML = `<span>${optText}</span><span id="opt-icon-${idx}"></span>`;
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('quiz-explanation').classList.add('hidden');
+      document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function selectAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const qData = quizData[currentQIdx];
+      const optionsContainer = document.getElementById('quiz-options');
+      const buttons = optionsContainer.querySelectorAll('button');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qData.ans) {
+          btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+          document.getElementById(`opt-icon-${idx}`).innerText = '✓';
+          document.getElementById(`opt-icon-${idx}`).className = 'text-emerald-600 font-bold text-lg';
+        } else if (idx === selectedIdx) {
+          btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+          document.getElementById(`opt-icon-${idx}`).innerText = '✗';
+          document.getElementById(`opt-icon-${idx}`).className = 'text-rose-600 font-bold text-lg';
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      });
+
+      if (selectedIdx === qData.ans) {
+        score += 10;
+      }
+
+      // Show explanation
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.className = "p-4 rounded-xl text-sm space-y-1 my-4 bg-amber-50 border border-amber-200 text-amber-900";
+      expBox.innerHTML = `<p class="font-bold">💡 觀念大白話：</p><p>${qData.exp}</p>`;
+      expBox.classList.remove('hidden');
+
+      // Show Next button
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQIdx++;
+      if (currentQIdx < quizData.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-container').classList.add('hidden');
+      const resCard = document.getElementById('result-card');
+      resCard.classList.remove('hidden');
+
+      document.getElementById('final-score').innerText = score;
+
+      const fb = document.getElementById('feedback-box');
+      if (score === 100) {
+        fb.innerHTML = `<p class="font-bold text-emerald-800 text-base">🎉 太強了！遺傳學大師就是你！</p><p>你已經完全掌握會考遺傳學的所有陷阱題，繼續保持這個氣勢，生物 A++ 穩拿手掌心！</p>`;
+      } else if (score >= 70) {
+        fb.innerHTML = `<p class="font-bold text-emerald-800 text-base">👍 觀念相當紮實！</p><p>大多數的核心題目你都破解了！建議再去『重點筆記對照表』重新掃描一下錯題的陷阱細節，就能直奔滿分！</p>`;
+      } else {
+        fb.innerHTML = `<p class="font-bold text-amber-800 text-base">💪 再接再勵，迷思一次掃除！</p><p>遺傳學是會考非常喜歡出觀念題的單元！建議回到 Tab 1 多操作幾次棋盤方格與染色體放大鏡，並仔細閱讀 Tab 3 的對照筆記喔！</p>`;
+      }
+    }
+
+    function restartQuiz() {
+      currentQIdx = 0;
+      score = 0;
+      document.getElementById('result-card').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    // Initialize Page
+    window.onload = function() {
+      updateZoomSim();
+      updateBloodSim();
+      renderQuestion();
+    };
+  </script>
+</body>
+</html>
